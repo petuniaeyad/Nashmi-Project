@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نشامي | موسوعة الأردن السياحية 🇯🇴</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --jordan-red: #c8102e;
+            --jordan-dark: #1a1a1a;
+            --jordan-gold: #c5a059;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: #f4f7f6; color: var(--jordan-dark); scroll-behavior: smooth; }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&q=80&w=1500');
+            background-size: cover; background-position: center;
+            height: 35vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center;
+        }
+
+        nav {
+            background: white; position: sticky; top: 0; z-index: 1000;
+            display: flex; justify-content: center; padding: 15px; box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none; border: none; margin: 5px 10px; font-size: 1.1rem; font-weight: bold;
+            cursor: pointer; color: var(--jordan-dark); transition: 0.3s; padding: 5px 15px;
+        }
+
+        nav button.active-btn { color: var(--jordan-red); border-bottom: 3px solid var(--jordan-red); }
+
+        .section { display: none; padding: 40px 5%; animation: fadeIn 0.5s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); transition: 0.3s; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 220px; object-fit: cover; }
+        .card-content { padding: 20px; flex-grow: 1; }
+        .card-content h3 { color: var(--jordan-red); margin-bottom: 15px; font-size: 1.3rem; }
+
+        .btn { padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; transition: 0.2s; }
+        .btn-info { background: #eef2f7; color: var(--jordan-dark); flex: 3; }
+        .btn-map { background: var(--jordan-red); color: white; flex: 1; }
+
+        .quiz-container { max-width: 700px; margin: auto; background: white; padding: 40px; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+        .progress-bar { height: 8px; background: #eee; border-radius: 4px; margin-bottom: 25px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--jordan-red); width: 0%; transition: 0.4s; }
+        .option-btn { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #eee; border-radius: 12px; background: white; cursor: pointer; font-size: 1.1rem; transition: 0.2s; text-align: right; }
+        .option-btn:hover { border-color: var(--jordan-red); background: #fff5f6; }
+        .result-box { display: none; }
+        .score-big { font-size: 4rem; color: var(--jordan-gold); font-weight: 900; margin: 10px 0; }
+
+        footer { text-align: center; padding: 30px; background: var(--jordan-dark); color: white; margin-top: 50px; }
+        .info-text { min-height: 120px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin: 15px 0; line-height: 1.7; color: #333; }
+        
+        /* ستايل إضافي لقسم التراث */
+        .heritage-header { border-right: 5px solid var(--jordan-red); padding-right: 15px; margin: 35px 0 25px 0; color: var(--jordan-dark); }
+        .recipe-list { text-align: right; line-height: 1.8; }
+        .recipe-section { margin-top: 15px; padding-top: 10px; border-top: 1px dashed #ccc; }
+        .recipe-title { color: var(--jordan-red); font-weight: bold; margin-bottom: 5px; display: block; }
+
+        /* ستايل معرض الصور الطولي */
+        .portrait-gallery { display: flex; justify-content: center; gap: 15px; margin-top: 15px; flex-wrap: wrap; }
+        .portrait-img { width: 45%; height: 350px; object-fit: cover; border-radius: 10px; border: 2px solid var(--jordan-red); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>موسوعة نشامي الأردن 🇯🇴</h1>
+    <p>استكشف 12 وجهة تاريخية و180 معلومة حصرية</p>
+</header>
+
+<nav>
+    <button onclick="showSection('map', this)" class="active-btn"><i class="fas fa-map-marked-alt"></i> الوجهات</button>
+    <button onclick="showSection('heritage', this)"><i class="fas fa-utensils"></i> التراث والأكلات</button>
+    <button onclick="showSection('quiz', this)"><i class="fas fa-question-circle"></i> التحدي</button>
+    <button onclick="showSection('score', this)"><i class="fas fa-trophy"></i> النقاط</button>
+</nav>
+
+<div id="map" class="section active">
+    <div class="grid-container" id="destinations-grid"></div>
+</div>
+
+<div id="heritage" class="section">
+    <h2 class="heritage-header">المذاق الأصيل: أشهر الأكلات الأردنية</h2>
+    <div class="grid-container" id="heritage-grid"></div>
+
+    <h2 class="heritage-header">الزي التقليدي الأردني</h2>
+    <div class="grid-container">
+        <div class="card">
+            <img src="https://roayahnews.com/wp-content/uploads/2022/05/%D8%A3%D8%B1%D8%AF%D9%86%D9%8A.png" alt="أزياء النساء">
+            <div class="card-content">
+                <h3>أزياء النشميات (الثوب والمدرقة)</h3>
+                <p style="color:#666; margin-bottom:15px; font-size:0.9rem;">جمال الفن والتطريز اليدوي الأردني الأصيل.</p>
+                <button class="btn btn-map" style="width:100%" onclick="showFashion('women')">
+                    <i class="fas fa-female"></i> استعرض الصور
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.salla.sa/XWgGB/fb861cf6-23d1-4220-aa33-6fd4e32858a2-666.66666666667x1000-6XyvSSzIzftRTbipaoBjnIT5WeckC25REFEq8PKE.png" alt="أزياء الرجال">
+            <div class="card-content">
+                <h3>أزياء النشامى (الشماغ والزي التقليدي)</h3>
+                <p style="color:#666; margin-bottom:15px; font-size:0.9rem;">الهيبة الأردنية: الشماغ الأحمر واللباس التراثي.</p>
+                <button class="btn btn-map" style="width:100%" onclick="showFashion('men')">
+                    <i class="fas fa-male"></i> استعرض الصور
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="quiz" class="section">
+    <div class="quiz-container">
+        <div id="quiz-screen"></div>
+        <div id="result-screen" class="result-box">
+            <i class="fas fa-award" style="font-size: 4rem; color: var(--jordan-gold);"></i>
+            <h2>انتهى الاختبار!</h2>
+            <div class="score-big" id="final-score">0</div>
+            <p id="result-message">لقد أديت عملاً رائعاً!</p>
+            <button class="btn btn-map" style="width: 100%; margin-top: 20px;" onclick="startNewQuiz()">
+                <i class="fas fa-redo"></i> إعادة التحدي
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="score" class="section">
+    <div class="quiz-container" style="background: var(--jordan-dark); color: white;">
+        <h3>إجمالي نقاطك التاريخية</h3>
+        <h1 id="points-val" style="font-size: 5rem; color: var(--jordan-gold); margin: 20px 0;">0</h1>
+        <p>كلما استكشفت الوجهات أكثر، زادت معرفتك لسحق التحدي!</p>
+    </div>
+</div>
+
+<footer><p>موسوعة نشامي الأردن © 2026</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // بيانات الأماكن (لم يتم التعديل)
+    const locations = [
+        { id: 'petra', name: 'البتراء', img: 'https://images.squarespace-cdn.com/content/v1/6047d405b02148755fb6e601/2f026f12-b9a0-4526-8246-70f4c5b79663/Treasury_petra_crop.jpeg', map: 'https://www.google.com/maps/search/البترا' },
+        { id: 'deadsea', name: 'البحر الميت', img: 'https://tse4.mm.bing.net/th/id/OIP.OHBYEB428j4ZgfhoYZT1OgHaEL?rs=1&pid=ImgDetMain&o=7&rm=3', map: 'https://www.google.com/maps/search/Dead+Sea' },
+        { id: 'jerash', name: 'جرش الأثرية', img: 'https://th.bing.com/th/id/R.9c805410943f7baf0538ce2488597cdf?rik=fEroPL%2f2IAkp%2fA&pid=ImgRaw&r=0', map: 'https://www.google.com/maps/search/Jerash' },
+        { id: 'rum', name: 'وادي رم', img: 'https://tse2.mm.bing.net/th/id/OIP.r400Kye1dqbX57SJZ5OeRQHaEA?rs=1&pid=ImgDetMain&o=7&rm=3', map: 'https://www.google.com/maps/search/Wadi+Rum' },
+        { id: 'ajloun', name: 'قلعة عجلون', img: 'https://tse1.mm.bing.net/th/id/OIP.LrWZQwcX2EVmLdRsWvcpOwHaE7?rs=1&pid=ImgDetMain&o=7&rm=3', map: 'https://www.google.com/maps/search/Ajloun+Castle' },
+        { id: 'aqaba', name: 'العقبة', img: 'https://www.urtrips.com/wp-content/uploads/2019/03/Diving-Centers-in-Aqaba-5.jpg', map: 'https://www.google.com/maps/search/Aqaba' },
+        { id: 'amman', name: 'جبل القلعة', img: 'https://tse4.mm.bing.net/th/id/OIP.zajI0p1tXdYuUXqzZN2bbAHaEm?rs=1&pid=ImgDetMain&o=7&rm=3', map: 'https://www.google.com/maps/search/Amman+Citadel' },
+        { id: 'karak', name: 'قلعة الكرك', img: 'https://tse3.mm.bing.net/th/id/OIP.-tejRp9RI0JYrq-pSAMgpAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3', map: 'https://www.google.com/maps/search/Karak+Castle' },
+        { id: 'madaba', name: 'مادبا', img: 'https://tse4.mm.bing.net/th/id/OIP.rRgOsC2nDj75eAHolMdavwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3', map: 'https://www.google.com/maps/search/Madaba' },
+        { id: 'umqais', name: 'أم قيس', img: 'https://www.alkhaleej.ae/sites/default/files/2022-12/4764960.jpeg', map: 'https://www.google.com/maps/search/Umm+Qais' },
+        { id: 'dana', name: 'محمية ضانا', img: 'https://th.bing.com/th/id/R.a61f02a760c57a501ce6c80d18e63252?rik=dSyVwFpvOz53HQ&pid=ImgRaw&r=0', map: 'https://www.google.com/maps/search/Dana+Biosphere' },
+        { id: 'shobak', name: 'قلعة الشوبك', img: 'https://www.shutterstock.com/image-photo/shobak-crusader-castles-archaeological-site-260nw-1641615049.jpg', map: 'https://www.google.com/maps/search/Shobak+Castle' }
+    ];
+
+    // بيانات الأكلات (لم يتم التعديل)
+    const jordanFoods = [
+        { 
+            id: 'mansaf', 
+            name: 'المنسف الأردني', 
+            img: 'https://tse3.mm.bing.net/th/id/OIP.VxARnyV5pgaHIZ692NRuZwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3', 
+            desc: 'سيد المائدة الأردنية ورمز الكرم، يُطهى بجميد كركي أصيل ولحم بلدي.', 
+            ingredients: '1 كغ لحم غنم مع العظم، 2 كوب لبن جميد (مذاب)، 3 أكواب أرز، خبز شراك، ½ كوب لوز وصنوبر، 2 ملعقة سمن بلدي، ملح + فلفل + ورق غار + هيل.',
+            method: '1. اسلقي اللحم مع ورق الغار والهيل حتى ينضج.<br>2. ذوّبي الجميد بالماء واغليه، ثم أضيفي اللحم إليه.<br>3. اطبخي الأرز بالسمن والملح.<br>4. ضعي خبز الشراك في صحن كبير واسكبي عليه قليل من الجميد.<br>5. أضيفي الأرز فوق الخبز، ثم اللحم.<br>6. زيّني بالمكسرات وقدّمي مع الجميد الساخن.'
+        },
+        { 
+            id: 'makmura', 
+            name: 'المكمورة', 
+            img: 'https://tse4.mm.bing.net/th/id/OIP.a1xIc2E0IsoRqt4gfIt5WwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3', 
+            desc: 'أكلة ريفية عريقة من شمال الأردن، عبارة عن طبقات فنية من العجين والدجاج والبصل المتبل.', 
+            ingredients: 'دجاجة مقطعة، 3 أكواب طحين، 1 كغ بصل (مفروم)، زيت زيتون، ملح + فلفل + بهارات، ماء للعجين.',
+            method: '1. اعجني الطحين مع الماء والملح واتركيه يرتاح.<br>2. اقلي البصل بزيت الزيتون حتى يذبل.<br>3. أضيفي الدجاج والبهارات واتركيه يستوي.<br>4. افردي العجين طبقات في صينية، وبين كل طبقة خليط الدجاج والبصل.<br>5. اختمي بطبقة عجين.<br>6. اخبزيها بالفرن على حرارة 180° حتى تتحمر.'
+        },
+        { 
+            id: 'rashouf', 
+            name: 'الرشوف', 
+            img: 'https://img-global.cpcdn.com/recipes/2a90cc739a34a2cf/680x482cq70/%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9-%D9%84%D9%88%D8%B5%D9%81%D8%A9%D8%B1%D8%B4%D9%88%D9%81-%D8%A7%D8%B1%D8%AF%D9%86%D9%8A-%D8%B9%D9%84%D9%89-%D8%B7%D8%B1%D9%8A%D9%82%D8%AA%D9%8A.jpg', 
+            desc: 'وجبة شتوية تراثية غنية تتكون من الحبوب المطبوخة بالجميد، تمنح الدفء والطاقة.', 
+            ingredients: '1 كوب عدس، 1 كوب جميد سائل، ½ كوب جريش، بصل مفروم، زيت زيتون، ملح.',
+            method: '1. اسلقي العدس والجريش مع الماء حتى ينضجوا.<br>2. أضيفي الجميد وحرّكي.<br>3. اقلي البصل بزيت الزيتون حتى يذبل.<br>4. أضيفي البصل للرشوف واتركيه يغلي قليلاً.<br>5. قدّميه ساخناً.'
+        },
+        { 
+            id: 'galayet', 
+            name: 'قلاية بندورة', 
+            img: 'https://i.pinimg.com/originals/20/1c/2b/201c2b915a3551d1d240b84b3ef8f08b.jpg', 
+            desc: 'أبسط وألذ الوجبات الأردنية السريعة، تعتمد على جودة زيت الزيتون والبندورة البلدية.', 
+            ingredients: '4 حبات بندورة مفرومة، 2 فص ثوم، 2 ملعقة زيت زيتون، ملح + فلفل، فلفل أخضر (اختياري).',
+            method: '1. سخّني زيت الزيتون وأضيفي الثوم.<br>2. أضيفي البندورة وحرّكي.<br>3. أضيفي الملح والفلفل والفلفل الأخضر.<br>4. اتريكها تطبخ حتى تتكثف.<br>5. تُقدّم مع الخبز الساخن.'
+        }
+    ];
+
+    // بيانات الأزياء الجديدة
+    const fashionImages = {
+        women: [
+            "https://roayahnews.com/wp-content/uploads/2022/05/246994443_926743861570686_6295049300076754001_n.jpg", 
+            "https://petra.gov.jo/upload/images/635280586520831076.jpg"
+        ],
+        men: [
+            "https://www.jordanhistory.com/jhlibrary_thumb/508a737a-d98e-11e3-b916-005056a87fe8.jpg",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFPyKOAGzFVAM0in0ZoISIpHcHw44JiZ0dow&s"
+        ]
+    };
+
+    const siteDetails = {
+        petra: ["بناها الأنباط في القرن الرابع قبل الميلاد.", "تسمى المدينة الوردية.", "الخزنة هي أشهر معالمها.", "مدخلها يسمى السيق.", "تضم مدرجاً رومانياً ضخماً.", "اختيرت من عجائب الدنيا السبع.", "مدرجة في اليونسكو منذ 1985.", "اكتشفها لودفيغ بيركهارت 1812.", "كانت مركزاً تجارياً للقوافل.", "نحتت بالكامل في الصخر.", "تضم أكثر من 800 معلم أثري.", "تم استكشاف 15% منها فقط.", "كانت تسمى 'سلع' قديماً.", "واجهتها تتغير ألوانها مع الشمس.", "صورت فيها أفلام عالمية شهيرة."],
+        deadsea: ["أخفض نقطة في العالم.", "مياهه أملح بـ 10 أضعاف من المحيط.", "تسبح فيه دون بذل مجهود.", "طينه يعالج الأمراض الجلدية.", "هواؤه غني بالأكسجين.", "يقع بين الأردن وفلسطين.", "يسمى بحيرة لوط.", "ينخفض منسوبه سنوياً.", "منطقة علاجية عالمية.", "لا تعيش فيه الأسماك.", "مستوى الملح فيه 34%.", "الشمس هناك آمنة جداً.", "مصدر رئيسي للبوتاس.", "تحيط به فنادق فاخرة.", "تصل حرارته صيفاً لـ 45 درجة."],
+        jerash: ["تسمى بومبي الشرق.", "أسست في عهد الإسكندر الكبير.", "تضم شارع الأعمدة الطويل.", "فيها ساحة الندوة البيضاوية.", "تشتهر بمهرجان جرش الفني.", "تضم مسرحين رومانيين.", "كانت جزءاً من الديكابولس.", "بني فيها قوس هادريان.", "تضم معابد لآلهة زيوس وأرتميس.", "تعتبر مدينة رومانية متكاملة.", "فيها مضمار لسباق الخيول.", "تعرضت لزلزال مدمر عام 749م.", "أعاد الروس اكتشافها قديماً.", "فيها نظام تصريف مياه عبقري.", "تعتبر مزاراً سياحياً أولاً بالشمال."],
+        rum: ["يسمى وادي القمر.", "تضاريسه تشبه كوكب المريخ.", "سكنه الأنباط والآدوميون.", "أعلى قمة هي جبل أم الدامي.", "صورت فيه أفلام هوليوود.", "يتميز برماله الحمراء الشاهقة.", "مكان مثالي لمراقبة النجوم.", "يقام فيه سباق الهجن السنوي.", "يضم نقوشاً صخرية قديمة.", "يعتبر محمية طبيعية.", "يقصده محبو تسلق الجبال.", "اشتهر من خلال لورنس العرب.", "يمتاز بالهدوء المطلق.", "يوفر تجارب تخييم بدوية.", "يقع في أقصى جنوب الأردن."],
+        ajloun: ["بناها عز الدين أسامة.", "بنيت عام 1184م.", "هدفها مراقبة تحركات الصليبيين.", "بنيت على جبل عوف.", "تضم 7 أبراج مربعة.", "فيها خندق عميق يحيط بها.", "تعتبر مثالاً للعمارة الإسلامية.", "صمدت أمام هجمات المغول.", "تشرف على وادي كفرنجة.", "فيها متحف أثري صغير.", "استخدمت كمركز للحمام الزاجل.", "بنيت من الحجارة الكلسية.", "كانت جزءاً من خط الدفاع الأول.", "تتميز بإطلالة على فلسطين.", "تحيط بها غابات كثيفة."],
+        aqaba: ["منفذ الأردن الوحيد على البحر.", "تطل على البحر الأحمر.", "تأسست في عهد الأدوميين.", "فيها أقدم كنيسة بالعالم.", "تشتهر برياضة الغوص.", "فيها قلعة العقبة التاريخية.", "منطقة اقتصادية خاصة.", "تمتاز بجوها الدافئ شتاءً.", "فيها مرصد للطيور المهاجرة.", "تضم سارية العلم الضخمة.", "تشتهر بالأسماك والصيادية.", "ميناؤها حيوي جداً.", "فيها متنزه بحري محمي.", "قريبة من البتراء ووادي رم.", "تأسست فيها ثورة العرب الكبرى."],
+        amman: ["بنيت على سبعة جبال.", "فيها جبل القلعة التاريخي.", "تضم معبد هرقل الضخم.", "فيها المدرج الروماني بالوسط.", "كانت تسمى ربة عمون.", "سميت فيلادلفيا بالعهد اليوناني.", "فيها قصر أموي رائع.", "عاصمة المملكة الأردنية.", "تضم متاحف آثار وطنية.", "تمزج بين الحداثة والقدم.", "فيها شارع الرينبو الشهير.", "تعتبر مركزاً ثقافياً وفنياً.", "فيها سوق بخارية القديم.", "تمتاز بطابعها العمراني الحجري.", "من أقدم المدن المأهولة بالعالم."],
+        karak: ["فيها إحدى أكبر قلاع المنطقة.", "بناها الصليبيون عام 1142.", "اشتهرت بوقعة حطين.", "تضم ممرات ودهاليز غامضة.", "تقع على هضبة مثلثة.", "بنيت من الحجارة البركانية.", "فيها متحف أثري داخل القلعة.", "تعتبر حصناً منيعاً جداً.", "ترتبط بقصة القائد صلاح الدين.", "كانت عاصمة مؤاب قديماً.", "تشرف على البحر الميت.", "تضم أبراجاً مراقبة ضخمة.", "فيها مطاعم تقدم المنسف الأصلي.", "تعتبر رمزاً للمقاومة.", "تصميمها مزيج صليبي وأيوبي."],
+        madaba: ["تسمى مدينة الفسيفساء.", "فيها أقدم خريطة للقدس.", "تضم كنيسة القديس جورج.", "فيها معهد لفن الفسيفساء.", "تبعد 30 كم عن عمان.", "فيها منتزه أثري متكامل.", "تضم جبل نيبو الشهير.", "فيها حمامات ماعين العلاجية.", "تمتاز بالتآخي الديني الكبير.", "فيها كنيسة قطع رأس يوحنا.", "تعتبر بوابة لطريق الملوك.", "فيها بيوت قديمة تراثية.", "تضم لوحة فسيفساء نادرة.", "مدينة تاريخية منذ العصر البرونزي.", "يقصده السياح قبل التوجه للجنوب."],
+        umqais: ["تطل على طبريا والجولان.", "كانت تسمى 'جدارا'.", "فيها مسرح مبني من الحجر الأسود.", "كانت مركزاً للفكر والفلسفة.", "فيها شارع أعمدة روماني.", "تضم نفقاً مائياً ضخماً.", "تقع في أقصى شمال الأردن.", "تمتاز بطقسها الرائع ربيعاً.", "فيها آثار بيزنطية وإسلامية.", "كانت جزءاً من حلف الديكابولس.", "فيها قرية عثمانية قديمة.", "تشتهر بأشجار الزيتون المعمرة.", "فيها متحف صغير للتماثيل.", "تعتبر من أجمل مطلات الأردن.", "فيها مطعم سياحي فوق الآثار."],
+        dana: ["أكبر محمية طبيعية بالأردن.", "تضم 4 أقاليم مناخية.", "فيها قرية ضانا القديمة.", "تتميز بتنوع بيولوجي هائل.", "مكان رائع لمحبي الهايكنج.", "فيها نزل فينان الصديق للبيئة.", "تضم حيوانات برية نادرة.", "تتبع للجمعية الملكية لحماية الطبيعة.", "فيها جبال من الحجر الرملي.", "تصلح للسياحة البيئية.", "تعتبر ممر هجرة للطيور.", "فيها نباتات طبية نادرة.", "توفر تجربة هدوء وتأمل.", "تطل على وادي عربة.", "سكنها الإنسان منذ العصور القديمة."],
+        shobak: ["تسمى قلعة مونتريال.", "بناها الملك بلدوين الأول.", "تقع على جبل مخروطي.", "فيها بئر ماء بـ 375 درجة.", "تعتبر أول قلعة صليبية بالأردن.", "كانت تحمي طريق الحج والتجارة.", "فيها كنيستين وبقايا قصر.", "تتميز بجوها البارد جداً شتاءً.", "فيها نقوش قرآنية وأثرية.", "صمدت طويلاً أمام الحصارات.", "تقع بين البتراء ومعان.", "فيها نظام دفاعي ذكي.", "إطلالتها كاشفة لكل المنطقة.", "تعتبر وجهة سياحية هادئة.", "تم ترميمها عدة مرات."]
+    };
+
+    const bigQuestionsBank = [
+        { q: "ما هي عاصمة الأردن؟", options: ["عمان", "الزرقاء", "إربد", "العقبة"], correct: 0 },
+        { q: "أين تقع البتراء؟", options: ["إربد", "معان", "جرش", "الطفيلة"], correct: 1 },
+        { q: "ما هو الوادي الذي يلقب بوادي القمر؟", options: ["وادي شعيب", "وادي رم", "وادي الموجب", "وادي فينان"], correct: 1 },
+        { q: "أين يقع جبل القلعة؟", options: ["الكرك", "عمان", "البلقاء", "مادبا"], correct: 1 },
+        { q: "أي مدينة تشتهر بالفسيفساء؟", options: ["مادبا", "العقبة", "السلط", "عجلون"], correct: 0 },
+        { q: "ما هو البحر الذي يحده الأردن من الجنوب؟", options: ["المتوسط", "الأحمر", "الميت", "الأسود"], correct: 1 },
+        { q: "من الذي بنى قلعة عجلون؟", options: ["صلاح الدين", "عز الدين أسامة", "الأنباط", "الرومان"], correct: 1 },
+        { q: "ماذا تسمى البتراء؟", options: ["مدينة الشمس", "المدينة الوردية", "مدينة الأعمدة", "بومبي الشرق"], correct: 1 },
+        { q: "ما هي أكبر محمية طبيعية في الأردن؟", options: ["محمية الموجب", "محمية ضانا", "محمية الشومري", "محمية عجلون"], correct: 1 },
+        { q: "ما هو لقب مدينة جرش الأثرية؟", options: ["مدينة القمر", "بومبي الشرق", "المدينة الوردية", "مدينة السلام"], correct: 1 }
+    ];
+
+    let totalPoints = 0;
+    let currentQuizQuestions = [];
+    let currentQuestionIdx = 0;
+    let quizScore = 0;
+
+    function initDestinations() {
+        const grid = document.getElementById('destinations-grid');
+        grid.innerHTML = '';
+        locations.forEach(loc => {
+            grid.innerHTML += `
+                <div class="card">
+                    <img src="${loc.img}" alt="${loc.name}">
+                    <div class="card-content">
+                        <h3>${loc.name}</h3>
+                        <div class="button-group" style="display:flex; gap:10px;">
+                            <button class="btn btn-info" onclick="startInfo('${loc.id}')"><i class="fas fa-book-open"></i> استكشف</button>
+                            <button class="btn btn-map" title="افتح في الخرائط" onclick="window.open('${loc.map}', '_blank')"><i class="fas fa-map-marker-alt"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function initHeritage() {
+        const grid = document.getElementById('heritage-grid');
+        grid.innerHTML = '';
+        jordanFoods.forEach(food => {
+            grid.innerHTML += `
+                <div class="card">
+                    <img src="${food.img}" alt="${food.name}">
+                    <div class="card-content">
+                        <h3>${food.name}</h3>
+                        <p style="color:#666; margin-bottom:15px; font-size:0.9rem;">${food.desc}</p>
+                        <button class="btn btn-info" style="width:100%" onclick="showFoodDetail('${food.id}')">
+                            <i class="fas fa-mortar-pestle"></i> المكونات وطريقة التحضير
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function showFoodDetail(id) {
+        const food = jordanFoods.find(f => f.id === id);
+        Swal.fire({
+            title: food.name,
+            html: `
+                <div class="recipe-list">
+                    <div class="recipe-section">
+                        <span class="recipe-title">🧾 المكونات:</span>
+                        <p>${food.ingredients}</p>
+                    </div>
+                    <div class="recipe-section">
+                        <span class="recipe-title">👩‍🍳 الطريقة:</span>
+                        <p>${food.method}</p>
+                    </div>
+                </div>
+            `,
+            confirmButtonText: 'صحتين وعافية!',
+            confirmButtonColor: '#c8102e',
+            imageUrl: food.img,
+            imageHeight: 220,
+            imageAlt: food.name
+        });
+    }
+
+    // دالة عرض الأزياء الجديدة
+    function showFashion(type) {
+        const title = type === 'women' ? 'أزياء النشميات الأردنيات' : 'أزياء النشامى الأردنيين';
+        const imgs = fashionImages[type];
+        
+        Swal.fire({
+            title: title,
+            html: `
+                <div class="portrait-gallery">
+                    <img src="${imgs[0]}" class="portrait-img">
+                    <img src="${imgs[1]}" class="portrait-img">
+                </div>
+                <p style="margin-top:15px; font-weight:bold;">الأصالة الأردنية في تفاصيل اللباس</p>
+            `,
+            confirmButtonText: 'إغلاق',
+            confirmButtonColor: '#1a1a1a',
+            width: '600px'
+        });
+    }
+
+    function startInfo(id) {
+        let infoIndex = 0;
+        const data = siteDetails[id];
+        const siteName = locations.find(l => l.id === id).name;
+
+        function showStep() {
+            Swal.fire({
+                title: `أسرار ${siteName}`,
+                html: `<div class="info-stepper"><div style="color:var(--jordan-red); font-weight:bold;">معلومة ${infoIndex + 1} من 15</div><div class="info-text">${data[infoIndex]}</div></div>`,
+                showCancelButton: infoIndex > 0,
+                confirmButtonText: infoIndex < 14 ? 'المعلومة التالية' : 'إغلاق',
+                cancelButtonText: 'السابق',
+                reverseButtons: true,
+                confirmButtonColor: '#c8102e',
+                cancelButtonColor: '#1a1a1a'
+            }).then((result) => {
+                if (result.isConfirmed && infoIndex < 14) { infoIndex++; showStep(); }
+                else if (result.dismiss === Swal.DismissReason.cancel && infoIndex > 0) { infoIndex--; showStep(); }
+            });
+        }
+        showStep();
+    }
+
+    function showSection(id, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active-btn'));
+        btn.classList.add('active-btn');
+        if(id === 'quiz') startNewQuiz();
+    }
+
+    function startNewQuiz() {
+        document.getElementById('quiz-screen').innerHTML = `
+            <div style="padding: 20px;">
+                <i class="fas fa-bolt" style="font-size: 3rem; color: var(--jordan-gold); margin-bottom: 20px;"></i>
+                <h2 style="margin-bottom: 15px;">جاهز للتحدي يا نشمي؟</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 25px;">
+                    في هذا الاختبار ستحصل على <b style="color: var(--jordan-red);">100 نقطة</b> عن كل إجابة صحيحة.
+                    <br>
+                    اجمع أكبر قدر من النقاط لتثبت أنك خبير في تاريخ الأردن!
+                </p>
+                <button class="btn btn-map" style="width: 100%;" onclick="actuallyStartQuestions()">
+                    <i class="fas fa-play"></i> ابدأ واكسب النقاط
+                </button>
+            </div>
+        `;
+        document.getElementById('quiz-screen').style.display = 'block';
+        document.getElementById('result-screen').style.display = 'none';
+    }
+
+    function actuallyStartQuestions() {
+        resetQuizUI();
+        currentQuizQuestions = [...bigQuestionsBank].sort(() => 0.5 - Math.random()).slice(0, 10);
+        currentQuestionIdx = 0;
+        quizScore = 0;
+        displayQuestion();
+    }
+
+    function resetQuizUI() {
+        document.getElementById('quiz-screen').innerHTML = `
+            <div class="progress-bar"><div class="progress-fill" id="quiz-progress"></div></div>
+            <div id="quiz-header" style="display:flex; justify-content: space-between; margin-bottom: 15px; color: #777; font-weight: bold;">
+                <span id="question-number">سؤال 1 من 10</span>
+                <span id="timer-text">النقاط: 0</span>
+            </div>
+            <h2 id="quiz-question">استعد للتحدي...</h2>
+            <div id="quiz-options"></div>
+        `;
+    }
+
+    function displayQuestion() {
+        const q = currentQuizQuestions[currentQuestionIdx];
+        document.getElementById('question-number').innerText = `سؤال ${currentQuestionIdx + 1} من 10`;
+        document.getElementById('timer-text').innerText = `النقاط: ${quizScore}`;
+        document.getElementById('quiz-question').innerText = q.q;
+        const progress = ((currentQuestionIdx) / 10) * 100;
+        document.getElementById('quiz-progress').style.width = `${progress}%`;
+        const optionsDiv = document.getElementById('quiz-options');
+        optionsDiv.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            optionsDiv.innerHTML += `<button class="option-btn" onclick="handleAnswer(${idx})">${opt}</button>`;
+        });
+    }
+
+    function handleAnswer(selectedIdx) {
+        const correctIdx = currentQuizQuestions[currentQuestionIdx].correct;
+        if(selectedIdx === correctIdx) {
+            quizScore += 100;
+            Swal.fire({ icon: 'success', title: 'إجابة صحيحة!', text: '+100 نقطة', timer: 1000, showConfirmButton: false });
+        } else {
+            Swal.fire({ icon: 'error', title: 'إجابة خاطئة', text: `الإجابة الصحيحة هي: ${currentQuizQuestions[currentQuestionIdx].options[correctIdx]}`, timer: 1500, showConfirmButton: false });
+        }
+        setTimeout(() => {
+            currentQuestionIdx++;
+            if(currentQuestionIdx < 10) {
+                displayQuestion();
+            } else {
+                showFinalResults();
+            }
+        }, 1000);
+    }
+
+    function showFinalResults() {
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+        document.getElementById('final-score').innerText = quizScore;
+        totalPoints += quizScore;
+        document.getElementById('points-val').innerText = totalPoints;
+        let msg = (quizScore >= 800) ? "مذهل! أنت خبير حقيقي 🇯🇴" : (quizScore >= 500) ? "أداء جيد جداً!" : "بداية جيدة، استمر في التعلم.";
+        document.getElementById('result-message').innerText = msg;
+    }
+
+    window.onload = () => {
+        initDestinations();
+        initHeritage();
+    };
+</script>
+</body>
+</html>
